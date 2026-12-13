@@ -62,7 +62,6 @@
       font-family: "Kanit", "Prompt", "Inter", sans-serif;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -296,9 +295,9 @@
               <span class="w-3.5 h-3.5 rounded-md bg-editorial-blush border border-editorial-blushBorder inline-block"></span>
               จองแล้ว
             </span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-white">
+            <span class="inline-flex items-center gap-1.5 font-medium text-editorial-ink">
               <span class="w-3.5 h-3.5 rounded-md bg-editorial-crimson inline-block"></span>
-              <span class="text-editorial-ink">กำลังเลือก</span>
+              กำลังเลือก
             </span>
           </div>
           <button
@@ -628,24 +627,26 @@
       </div>
 
       <p class="text-xs sm:text-sm text-editorial-muted leading-relaxed">
-        วาง <code class="px-1.5 py-0.5 rounded bg-cream-100 text-editorial-ink font-mono text-xs">firebaseConfig</code> (รูปแบบ JSON หรือ object จาก Firebase Console) เพื่อเปิดใช้งานการซิงค์คิวการจองแบบเรียลไทม์ข้ามอุปกรณ์ หากยังไม่กรอก ระบบจะทำงานใน <strong>โหมดสาธิต (Demo)</strong> อัตโนมัติ
+        ระบบตั้งค่าเริ่มต้นของโปรเจกต์ <code class="px-1.5 py-0.5 rounded bg-cream-100 text-editorial-ink font-mono text-xs">moodcam-7d1d2</code> ไว้ให้แล้ว หรือวาง <code class="px-1.5 py-0.5 rounded bg-cream-100 text-editorial-ink font-mono text-xs">firebaseConfig</code> ชุดใหม่จาก Firebase Console ได้ทันที
       </p>
 
       <form id="firebaseConfigForm" class="space-y-3">
         <div>
           <label for="firebaseConfigTextarea" class="block text-xs font-bold text-editorial-ink mb-1">
-            Firebase Configuration
+            Firebase Configuration (JSON หรือ JS Object)
           </label>
           <textarea
             id="firebaseConfigTextarea"
-            rows="8"
+            rows="9"
+            placeholder='{ "apiKey": "...", "authDomain": "...", "projectId": "..." }'
             class="w-full rounded-2xl bg-cream-50 border border-cream-300 p-3 text-xs font-mono text-editorial-ink focus:outline-none focus:border-editorial-crimson"
           ></textarea>
         </div>
 
         <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3 text-xs text-editorial-muted space-y-1">
-          <div class="font-bold text-editorial-ink">Collection ที่ระบบใช้งาน:</div>
-          <div><code class="font-mono text-editorial-crimson">moodcam_bookings</code> (เก็บรายการจอง แยกตาม <code class="font-mono">cameraId</code>, <code class="font-mono">startDate</code>, <code class="font-mono">endDate</code>)</div>
+          <div class="font-bold text-editorial-ink">หมายเหตุ:</div>
+          <div>• ข้อมูลการจองจะถูกซิงค์ผ่าน Cloud Firestore คอลเลกชัน <code class="font-mono text-editorial-ink">bookings</code></div>
+          <div>• หากยังไม่ได้เปิดใช้งาน Firestore หรือ Rules ปิดอยู่ ระบบจะสลับเป็นโหมดสาธิตในเครื่องให้อัตโนมัติ</div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -724,7 +725,6 @@
       addDoc,
       deleteDoc,
       doc,
-      updateDoc,
       onSnapshot,
       serverTimestamp,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -748,7 +748,7 @@
       DEMO_BOOKINGS: "moodcam_snt_demo_bookings_v1",
     };
 
-    const FIRESTORE_COLLECTION = "moodcam_bookings";
+    const FIRESTORE_COLLECTION = "bookings";
 
     // -----------------------------------------------------------------------
     // 2. CAMERA CATALOG & INLINE SVG ARTWORK RENDERER
@@ -858,7 +858,6 @@
         name: "Canon IXY 10S",
         subtitle: "ตัวแม่ Y2K โทนสวยคลาสสิก 14.1 MP",
         badge: "Y2K Popular",
-        accentColor: "#64748B",
         rates: { day1: 450, day3: 1000, day5: 1500 },
         rateDisplay: [
           { label: "1 วัน", price: "450 บาท", note: "450฿/วัน" },
@@ -873,7 +872,6 @@
         name: "Canon IXY 210F",
         subtitle: "กล้องดิจิตอลสีส้มสดใส พร้อมถ่ายทันที",
         badge: "Promotion",
-        accentColor: "#EA580C",
         rates: { day1: 100, day3: 280, day5: 420 },
         rateDisplay: [
           { label: "1 Day", price: "100.-", note: "100฿/วัน" },
@@ -888,7 +886,6 @@
         name: "FUJIFILM instax mini 13",
         subtitle: "กล้อง Instant Film ปริ้นท์รูปทันที (มีฟิล์มแยกจำหน่าย)",
         badge: "Instant Film",
-        accentColor: "#DB2777",
         rates: { day1: 160, day3: 400, day5: 640 },
         rateDisplay: [
           { label: "1 Day", price: "160.-", note: "160฿/วัน" },
@@ -903,7 +900,6 @@
         name: "FUJI X-A2",
         subtitle: "กล้อง Mirrorless โทนฟิล์มฟูจิ ยอดฮิตสายคาเฟ่-ท่องเที่ยว",
         badge: "Mirrorless",
-        accentColor: "#B45309",
         rates: { day1: 240, day3: 600, day5: 900 },
         rateDisplay: [
           { label: "1 Day", price: "240.-", note: "240฿/วัน" },
@@ -918,7 +914,6 @@
         name: "RICOH GR III",
         subtitle: "กล้องสตรีทตัวจบ แถมฟรีแฟลช F1 + แบตสำรอง 1 ก้อน",
         badge: "แถมแฟลช F1",
-        accentColor: "#1F2937",
         rates: { day1: 600, day3: 1500, day5: 2100 },
         rateDisplay: [
           { label: "1 Day", price: "600.-", note: "600฿/วัน" },
@@ -1017,7 +1012,6 @@
         return { rentalFee: day5, breakdown: `แพ็กเกจ 5 วัน (${day5.toLocaleString()}฿)` };
       }
 
-      // Optimal combination using 5-day, 3-day, and 1-day tiers
       let rem = days;
       let total = 0;
       const parts = [];
@@ -1041,10 +1035,7 @@
         parts.push(`${rem}×เรท1วัน`);
       }
 
-      return {
-        rentalFee: total,
-        breakdown: `${days} วัน (${parts.join(" + ")})`,
-      };
+      return { rentalFee: total, breakdown: parts.join(" + ") };
     }
 
     function escapeHTML(str) {
@@ -1186,7 +1177,7 @@
       },
       startDate: "",
       endDate: "",
-      selectionStep: "start", // "start" | "end"
+      selectionStep: "start",
       bookings: loadDemoBookingsFromStorage(),
       isFirebaseConnected: false,
       firebaseStatusLabel: "โหมดสาธิต (Demo)",
@@ -1237,33 +1228,42 @@
       }
       const trimmed = rawText.trim();
 
-      // Try JSON first
       try {
-        const jsonObj = JSON.parse(trimmed);
-        if (jsonObj && jsonObj.apiKey && jsonObj.projectId) {
-          return jsonObj;
+        const jsonParsed = JSON.parse(trimmed);
+        if (jsonParsed && typeof jsonParsed === "object") {
+          return jsonParsed;
         }
       } catch (_) {
-        // Continue to JS object literal parsing
+        // Fallback to object-literal extraction
       }
 
-      // Strip variable declaration or trailing semicolon if pasted directly from Firebase Console
-      let cleaned = trimmed
-        .replace(/^(?:export\s+)?(?:const|let|var)\s+firebaseConfig\s*=\s*/i, "")
-        .replace(/;\s*$/, "");
+      const bodyMatch = trimmed.match(/\{[\s\S]*\}/);
+      const candidate = bodyMatch ? bodyMatch[0] : trimmed;
 
-      // Convert unquoted keys to double-quoted keys for JSON parse
-      cleaned = cleaned
-        .replace(/\/\/[^\n]*/g, "")
-        .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
-        .replace(/'([^']*)'/g, '"$1"')
-        .replace(/,\s*([}\]])/g, "$1");
+      const keys = [
+        "apiKey",
+        "authDomain",
+        "databaseURL",
+        "projectId",
+        "storageBucket",
+        "messagingSenderId",
+        "appId",
+        "measurementId",
+      ];
+      const extracted = {};
+      keys.forEach((k) => {
+        const regex = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+        const m = candidate.match(regex);
+        if (m && m[1]) {
+          extracted[k] = m[1];
+        }
+      });
 
-      const parsed = JSON.parse(cleaned);
-      if (!parsed || !parsed.apiKey || !parsed.projectId) {
-        throw new Error("ไม่พบ apiKey หรือ projectId ใน firebaseConfig");
+      if (!extracted.apiKey || !extracted.projectId) {
+        throw new Error("ไม่พบ apiKey หรือ projectId ในข้อมูลที่วาง");
       }
-      return parsed;
+
+      return extracted;
     }
 
     function getStoredFirebaseConfig() {
@@ -1340,7 +1340,6 @@
         const existingApp = getApps().find((a) => a.name === appName);
         const app = existingApp || initializeApp(configObj, appName);
 
-        // Attempt anonymous sign-in quietly if enabled; do not fail if anonymous auth is not turned on
         try {
           const auth = getAuth(app);
           await signInAnonymously(auth);
@@ -1373,12 +1372,12 @@
           (error) => {
             console.warn("Firestore snapshot error, falling back to demo mode:", error);
             stopFirestoreListener();
-            state.firebaseStatusLabel = "โหมดสาธิต (Demo • ตรวจสอบ Rules)";
+            state.firebaseStatusLabel = "โหมดสาธิต (Demo)";
             state.bookings = loadDemoBookingsFromStorage();
             updateConnectionBadge();
             refreshAllViews();
             if (showSuccessToast) {
-              showToast("เชื่อมต่อ Firestore ไม่สำเร็จ (ตรวจสอบ Rules หรือ Network) ระบบสลับเป็นโหมดสาธิต", "error");
+              showToast("เชื่อมต่อ Firestore ไม่สำเร็จ (ตรวจสอบ Rules) ระบบสลับเป็นโหมดสาธิต", "error");
             }
           }
         );
@@ -1387,7 +1386,7 @@
         state.firebaseStatusLabel = `Firebase: ${configObj.projectId}`;
         updateConnectionBadge();
         if (showSuccessToast) {
-          showToast(`เชื่อมต่อ Firebase (${configObj.projectId}) เรียบร้อยแล้ว`, "success");
+          showToast(`เชื่อมต่อ Firebase (${configObj.projectId}) สำเร็จ`, "success");
         }
       } catch (err) {
         console.warn("Firebase initialization failed:", err);
@@ -1538,7 +1537,7 @@
       if (!daysGrid) return;
 
       const firstDayOfMonth = new Date(year, month, 1);
-      const startWeekday = firstDayOfMonth.getDay(); // 0 (Sun) .. 6 (Sat)
+      const startWeekday = firstDayOfMonth.getDay();
       const totalDaysInMonth = new Date(year, month + 1, 0).getDate();
 
       const bookedMap = getBookedDatesMapForCamera(camera.id);
@@ -1547,12 +1546,10 @@
 
       const cells = [];
 
-      // Empty slots before day 1
       for (let i = 0; i < startWeekday; i++) {
         cells.push(`<div class="h-14 sm:h-16 rounded-2xl bg-cream-50/50 border border-transparent" aria-hidden="true"></div>`);
       }
 
-      // Month dates
       for (let day = 1; day <= totalDaysInMonth; day++) {
         const dateObj = new Date(year, month, day);
         const iso = formatDateISO(dateObj);
@@ -1694,10 +1691,15 @@
       const summaryGrandTotal = document.getElementById("summaryGrandTotal");
 
       if (daysBadge) daysBadge.textContent = `${days} วัน`;
-      if (summaryDaysText) summaryDaysText.textContent = days > 0 ? `${days} วัน (${formatShortThaiDate(state.startDate)} – ${formatShortThaiDate(state.endDate)})` : "0 วัน";
+      if (summaryDaysText) {
+        summaryDaysText.textContent =
+          days > 0 ? `${days} วัน (${formatShortThaiDate(state.startDate)} – ${formatShortThaiDate(state.endDate)})` : "0 วัน";
+      }
       if (summaryRateBreakdown) summaryRateBreakdown.textContent = `ค่าเช่ากล้อง • ${breakdown}`;
       if (summaryRentalFee) summaryRentalFee.textContent = `${rentalFee.toLocaleString()} บาท`;
-      if (summaryDepositFee) summaryDepositFee.textContent = `${depositFee.toLocaleString()} บาท (${customerType === "returning" ? "ลูกค้าเก่า" : "ลูกค้าใหม่"})`;
+      if (summaryDepositFee) {
+        summaryDepositFee.textContent = `${depositFee.toLocaleString()} บาท (${customerType === "returning" ? "ลูกค้าเก่า" : "ลูกค้าใหม่"})`;
+      }
       if (summaryGrandTotal) summaryGrandTotal.textContent = `${grandTotal.toLocaleString()} บาท`;
 
       if (overlapBox) {
@@ -1717,22 +1719,20 @@
       if (mobilePill) mobilePill.textContent = String(activeCount);
     }
 
-    function renderAdminBookingsModal() {
-      const listEl = document.getElementById("adminBookingsList");
+    function populateAdminCameraFilter() {
       const filterSelect = document.getElementById("adminCameraFilter");
-      if (!listEl) return;
+      if (!filterSelect) return;
+      const currentVal = state.adminFilterCameraId;
+      filterSelect.innerHTML =
+        `<option value="all">ทุกรุ่น (5 รุ่น)</option>` +
+        CAMERAS.map((c) => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("");
+      filterSelect.value = currentVal;
+    }
 
-      if (filterSelect && filterSelect.options.length <= 1) {
-        CAMERAS.forEach((cam) => {
-          const opt = document.createElement("option");
-          opt.value = cam.id;
-          opt.textContent = cam.name;
-          filterSelect.appendChild(opt);
-        });
-      }
-      if (filterSelect) {
-        filterSelect.value = state.adminFilterCameraId;
-      }
+    function renderAdminBookingsModal() {
+      populateAdminCameraFilter();
+      const listEl = document.getElementById("adminBookingsList");
+      if (!listEl) return;
 
       const filtered = state.bookings
         .filter((b) => state.adminFilterCameraId === "all" || b.cameraId === state.adminFilterCameraId)
@@ -1741,7 +1741,7 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="rounded-2xl bg-cream-50 border border-cream-200 p-6 text-center text-sm text-editorial-muted">
-            ไม่พบรายการคิวจองในตัวกรองที่เลือก
+            ไม่มีรายการคิวจองในตัวกรองที่เลือก
           </div>
         `;
         return;
@@ -1750,20 +1750,13 @@
       listEl.innerHTML = filtered
         .map((b) => {
           const cam = getCameraById(b.cameraId);
-          const isCancelled = b.status === "cancelled";
           return `
-            <div class="rounded-2xl border ${
-              isCancelled ? "bg-cream-100/70 border-cream-200 opacity-70" : "bg-cream-50 border-cream-300"
-            } p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="rounded-2xl border bg-cream-50 border-cream-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1 text-xs sm:text-sm">
                 <div class="flex items-center flex-wrap gap-2">
                   <span class="font-display font-bold text-editorial-ink">${escapeHTML(b.cameraName || cam.name)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                    isCancelled
-                      ? "bg-stone-200 text-stone-700"
-                      : "bg-editorial-blush text-editorial-crimson border border-editorial-blushBorder"
-                  }">
-                    ${isCancelled ? "ยกเลิกแล้ว" : "ยืนยันคิว"}
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-editorial-blush text-editorial-crimson border border-editorial-blushBorder">
+                    ยืนยันคิว
                   </span>
                 </div>
                 <div class="text-xs text-editorial-ink font-semibold">
@@ -1865,7 +1858,6 @@
       const camera = getSelectedCamera();
       let baseStart = state.startDate && state.startDate >= getTodayISO() ? state.startDate : getTodayISO();
 
-      // Advance baseStart if already booked
       const bookedMap = getBookedDatesMapForCamera(camera.id);
       let safety = 0;
       while (bookedMap.has(baseStart) && safety < 60) {
@@ -2037,7 +2029,6 @@
     }
 
     function bindEvents() {
-      // Filter chips click
       document.getElementById("cameraFilterChips")?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-select-camera]");
         if (btn) {
@@ -2045,7 +2036,6 @@
         }
       });
 
-      // Camera grid click (card or button)
       document.getElementById("cameraGrid")?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-select-camera-btn]");
         if (btn) {
@@ -2058,7 +2048,6 @@
         }
       });
 
-      // Calendar date click
       document.getElementById("calendarDaysGrid")?.addEventListener("click", (e) => {
         const dayBtn = e.target.closest("[data-calendar-date]");
         if (dayBtn && !dayBtn.disabled) {
@@ -2066,7 +2055,6 @@
         }
       });
 
-      // Month navigation
       document.getElementById("prevMonthBtn")?.addEventListener("click", () => {
         const m = state.calendarMonth.month - 1;
         if (m < 0) {
@@ -2087,7 +2075,6 @@
         renderCalendar();
       });
 
-      // Clear date selection
       document.getElementById("clearDateSelectionBtn")?.addEventListener("click", () => {
         state.startDate = "";
         state.endDate = "";
@@ -2095,19 +2082,16 @@
         refreshAllViews();
       });
 
-      // Camera dropdown change
       document.getElementById("bookingCameraSelect")?.addEventListener("change", (e) => {
         selectCamera(e.target.value, false);
       });
 
-      // Preset days buttons
       document.querySelectorAll(".preset-day-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           applyPresetDays(btn.getAttribute("data-preset-days"));
         });
       });
 
-      // Manual date inputs
       document.getElementById("startDateInput")?.addEventListener("change", (e) => {
         state.startDate = e.target.value;
         if (state.endDate && state.endDate < state.startDate) {
@@ -2124,17 +2108,14 @@
         refreshAllViews();
       });
 
-      // Customer type radio change
       document.querySelectorAll('input[name="customerType"]').forEach((radio) => {
         radio.addEventListener("change", () => {
           syncFormWithStateAndCalculate();
         });
       });
 
-      // Booking form submit
       document.getElementById("bookingForm")?.addEventListener("submit", handleBookingFormSubmit);
 
-      // Firebase Config Modal triggers
       const openFbModal = () => {
         const currentCfg = getStoredFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
         const textarea = document.getElementById("firebaseConfigTextarea");
@@ -2170,7 +2151,6 @@
         showToast("เปลี่ยนเป็นโหมดสาธิต (Demo) แล้ว", "info");
       });
 
-      // Admin Queue Modal triggers
       const openAdminModal = () => {
         renderAdminBookingsModal();
         openModal("adminDrawerModal");
